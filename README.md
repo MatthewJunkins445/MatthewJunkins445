@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/christmas-lights.gif" width="100%" alt="A string of blinking pixel-art Christmas lights" />
+</p>
+
 <h1 align="center">Matthew Junkins</h1>
 
 <p align="center"><strong>I build tools for security monitoring, detection engineering, and AI evaluation.</strong></p>
