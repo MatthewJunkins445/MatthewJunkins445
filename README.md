@@ -90,5 +90,5 @@ Trying to learn more about Cybersecurity and Software Security. My projects look
 </p>
 
 <p align="center">
-  <img src="./profile-3d-contrib/languages.svg" width="793" alt="Every language in my public repos, by amount of code" />
+  <img src="./profile-3d-contrib/languages.svg" width="793" alt="" />
 </p>
