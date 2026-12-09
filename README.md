@@ -1,10 +1,7 @@
 <p align="center">
   <img src="./assets/christmas-lights.gif" width="100%" alt="A string of blinking pixel-art Christmas lights" />
-</p>
 
-<h1 align="center">Matthew Junkins</h1>
-
-<p align="center"><strong>I build tools for security monitoring, detection engineering, and AI evaluation.</strong></p>
+<h2 align="center"><strong>I build tools for security monitoring, detection engineering, and AI evaluation</strong></h2>
 
 <p align="center">
   <a href="#detection-engineering"><img src="https://img.shields.io/badge/Detection%20Engineering-0969DA?style=for-the-badge" alt="Jump to Detection Engineering" /></a>
