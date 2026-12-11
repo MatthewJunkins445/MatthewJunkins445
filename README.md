@@ -20,7 +20,7 @@ Trying to learn more about Cybersecurity and Software Security. My projects look
 ## Toolbox
 **Languages**
 <p>
-  <img src="https://skillicons.dev/icons?i=py,powershell,js,java,bash" alt="Python, PowerShell, JavaScript, Java, Bash" />
+  <img src="https://skillicons.dev/icons?i=py,powershell,js,ts,php,java,bash" alt="Python, PowerShell, JavaScript, TypeScript, PHP, Java, Bash" />
 </p>
 
 **Frameworks & Libraries**
