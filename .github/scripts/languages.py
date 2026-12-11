@@ -97,7 +97,7 @@ def render(totals):
         if x + w > W and x > 0:
             x, y = 0.0, y + 26
         p.append(f'<rect x="{x:.1f}" y="{y - 10}" width="10" height="10" fill="{COLORS.get(lang, FALLBACK)}"/>')
-        p.append(f'<text class="lg" x="{x + 16:.1f}" y="{y}"><tspan class="nm">{esc(lang)}</tspan> {label[len(lang) + 1:]}</text>')
+        p.append(f'<text class="lg" x="{x + 16:.1f}" y="{y}"><tspan class="nm">{esc(lang)}</tspan> {esc(label[len(lang) + 1:])}</text>')
         x += w
     h = y + 12
 
