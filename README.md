@@ -57,6 +57,7 @@ Trying to learn more about Cybersecurity and Software Security. My projects look
 ## Featured Projects
 | Project | What it is | Stack |
 |---|---|---|
+| [Artex Detection Lab](https://github.com/MatthewJunkins445/artex-detection-lab)<br><sub>Detection engineering</sub> | Uses ArtexPot session logs to trigger a real-time Splunk alert when code runs on a decoy. | Splunk + Docker + Bash |
 | [Workflow Injection Guard](https://github.com/MatthewJunkins445/workflow-injection-guard)<br><sub>Application security</sub> | Flags risky GitHub Actions patterns on the lines a pull request changes, using custom Semgrep rules with test fixtures and end-to-end checks. | GitHub Actions + Semgrep + Python |
 | [L.O.G.S.](https://github.com/MatthewJunkins445/L.O.G.S.)<br><sub>Network monitoring</sub> | A desktop dashboard that shows network exposure, firewall findings, and live traffic alerts in one place. | React + Tauri + FastAPI + Python |
 | [MCP Gateway](https://github.com/MatthewJunkins445/mcp-gateway)<br><sub>AI security</sub> | A local proxy between an AI agent and its MCP servers that only exposes approved tools whose definitions match a lock file. | Python + MCP SDK |
