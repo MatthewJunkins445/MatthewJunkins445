@@ -27,9 +27,9 @@
 .icon { fill: none; stroke: #E6EDF3; }
 .radar-year { fill: #4493F8; fill-opacity: 0.45; stroke: #4493F8; stroke-width: 3px; }
 .radar-month { fill: none; stroke: #E6EDF3; stroke-width: 2.5px; stroke-dasharray: 7 5; }
-.today-halo { fill: none; stroke: #FFFFFF; stroke-width: 6px; }
-.today-edge { fill: none; stroke: #FFFFFF; stroke-width: 2px; }
-#today-glow feFlood { flood-color: #FFFFFF; }
+.today-halo { fill: none; stroke: #B1BAC4; stroke-width: 6px; }
+.today-edge { fill: none; stroke: #B1BAC4; stroke-width: 2px; }
+#today-glow feFlood { flood-color: #B1BAC4; }
 .t0 { fill: rgb(42, 49, 60); } .l0 { fill: rgb(35, 41, 50); } .r0 { fill: rgb(29, 34, 42); }
 .t1 { fill: rgb(12, 45, 107); } .l1 { fill: rgb(10, 38, 90); } .r1 { fill: rgb(8, 31, 75); }
 .t2 { fill: rgb(17, 88, 199); } .l2 { fill: rgb(14, 74, 167); } .r2 { fill: rgb(12, 62, 139); }
