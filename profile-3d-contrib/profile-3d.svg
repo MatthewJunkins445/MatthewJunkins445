@@ -10,9 +10,9 @@
 .icon { fill: none; stroke: #1F2328; }
 .radar-year { fill: #0969DA; fill-opacity: 0.45; stroke: #0969DA; stroke-width: 3px; }
 .radar-month { fill: none; stroke: #1F2328; stroke-width: 2.5px; stroke-dasharray: 7 5; }
-.today-halo { fill: none; stroke: #8C959F; stroke-width: 6px; }
-.today-edge { fill: none; stroke: #8C959F; stroke-width: 2px; }
-#today-glow feFlood { flood-color: #8C959F; }
+.today-halo { fill: none; stroke: #AFB8C1; stroke-width: 6px; }
+.today-edge { fill: none; stroke: #AFB8C1; stroke-width: 2px; }
+#today-glow feFlood { flood-color: #AFB8C1; }
 .t0 { fill: rgb(216, 222, 228); } .l0 { fill: rgb(181, 186, 192); } .r0 { fill: rgb(151, 155, 160); }
 .t1 { fill: rgb(182, 227, 255); } .l1 { fill: rgb(153, 191, 214); } .r1 { fill: rgb(127, 159, 178); }
 .t2 { fill: rgb(84, 174, 255); } .l2 { fill: rgb(71, 146, 214); } .r2 { fill: rgb(59, 122, 178); }
@@ -27,9 +27,9 @@
 .icon { fill: none; stroke: #E6EDF3; }
 .radar-year { fill: #4493F8; fill-opacity: 0.45; stroke: #4493F8; stroke-width: 3px; }
 .radar-month { fill: none; stroke: #E6EDF3; stroke-width: 2.5px; stroke-dasharray: 7 5; }
-.today-halo { fill: none; stroke: #B1BAC4; stroke-width: 6px; }
-.today-edge { fill: none; stroke: #B1BAC4; stroke-width: 2px; }
-#today-glow feFlood { flood-color: #B1BAC4; }
+.today-halo { fill: none; stroke: #8B949E; stroke-width: 6px; }
+.today-edge { fill: none; stroke: #8B949E; stroke-width: 2px; }
+#today-glow feFlood { flood-color: #8B949E; }
 .t0 { fill: rgb(42, 49, 60); } .l0 { fill: rgb(35, 41, 50); } .r0 { fill: rgb(29, 34, 42); }
 .t1 { fill: rgb(12, 45, 107); } .l1 { fill: rgb(10, 38, 90); } .r1 { fill: rgb(8, 31, 75); }
 .t2 { fill: rgb(17, 88, 199); } .l2 { fill: rgb(14, 74, 167); } .r2 { fill: rgb(12, 62, 139); }
@@ -37,10 +37,10 @@
 .t4 { fill: rgb(121, 192, 255); } .l4 { fill: rgb(102, 161, 214); } .r4 { fill: rgb(85, 134, 178); }
 }
 .today-halo { animation: today-pulse 3.5s ease-in-out infinite; }
-@keyframes today-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.9; } }
+@keyframes today-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.6; } }
 @media (prefers-reduced-motion: reduce) { .today-halo { animation: none; opacity: 0.7; } }
 </style>
-<defs><filter id="today-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/><feFlood flood-color="#FFFFFF"/><feComposite in2="blur" operator="in" result="halo"/><feMerge><feMergeNode in="halo"/><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<defs><filter id="today-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/><feFlood flood-color="#FFFFFF"/><feComposite in2="blur" operator="in" result="halo"/><feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <rect class="bg" width="1280" height="850"/>
 <text x="40" y="50" class="fg" font-size="26" font-weight="bold" text-anchor="start">This year</text><text x="40" y="76" class="weak" font-size="18" text-anchor="start">Jan 1 – Dec 31, 2026</text>
 <text x="30" y="790" class="fg" font-size="26" font-weight="bold" text-anchor="start">This month</text><text x="30" y="816" class="weak" font-size="18" text-anchor="start">Dec 1 – Dec 31, 2026</text>
