@@ -66,7 +66,7 @@ Trying to learn more about Cybersecurity and Software Security. My projects look
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/matrix-dark.svg">
-  <img src="./assets/matrix-light.svg" width="793" alt="My detections on the MITRE ATT&CK matrix: T1059.001, suspicious PowerShell, and T1110, SSH brute force, highlighted on a miniature matrix.">
+  <img src="./assets/matrix-light.svg" width="793" alt="My detections on the MITRE ATT&CK matrix: T1059 and T1059.001, PowerShell and code execution on a decoy; T1110, SSH brute force; and, in progress, T1046 service sweep and T1552 decoy secret access, highlighted on a miniature matrix.">
 </picture>
 
 | Detection | Data source | ATT&CK |
