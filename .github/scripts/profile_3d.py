@@ -284,12 +284,12 @@ def render(data, settings, today):
     css = "\n".join(['* { font-family: "Ubuntu", "Helvetica", "Arial", sans-serif; }',
                      palette_css(settings),
                      "@media (prefers-color-scheme: dark) {", palette_css(dark), "}",
-                     ".today-halo { animation: today-pulse 2s ease-in-out infinite; }",
-                     "@keyframes today-pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }",
+                     ".today-halo { animation: today-pulse 3.5s ease-in-out infinite; }",
+                     "@keyframes today-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.9; } }",
                      "@media (prefers-reduced-motion: reduce) { .today-halo { animation: none; opacity: 0.7; } }"])
     glow = ('<defs><filter id="today-glow" x="-100%" y="-100%" width="300%" height="300%">'
             '<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>'
-            '<feFlood flood-color="#F0B72F"/>'
+            '<feFlood flood-color="#FFFFFF"/>'
             '<feComposite in2="blur" operator="in" result="halo"/>'
             '<feMerge><feMergeNode in="halo"/><feMergeNode in="halo"/>'
             '<feMergeNode in="SourceGraphic"/></feMerge></filter></defs>')
