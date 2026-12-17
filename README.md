@@ -73,6 +73,9 @@ Trying to learn more about Cybersecurity and Software Security. My projects look
 |---|---|---|
 | Suspicious PowerShell execution | Sysmon → Splunk | [T1059.001](https://attack.mitre.org/techniques/T1059/001/) |
 | SSH brute-force attempts | SSH auth logs → Splunk | [T1110](https://attack.mitre.org/techniques/T1110/) |
+| Code execution on a decoy service | [ArtexPot](https://github.com/MatthewJunkins445/artex-detection-lab) session logs → Splunk | [T1059](https://attack.mitre.org/techniques/T1059/) |
+| Rapid multi-service sweep from one source *(in progress)* | [ArtexPot](https://github.com/MatthewJunkins445/artex-detection-lab) session logs → Splunk | [T1046](https://attack.mitre.org/techniques/T1046/) |
+| Credential and secret access on decoys *(in progress)* | [ArtexPot](https://github.com/MatthewJunkins445/artex-detection-lab) session logs → Splunk | [T1552](https://attack.mitre.org/techniques/T1552/) |
 | Network anomaly alerts | Live traffic → [L.O.G.S.](https://github.com/MatthewJunkins445/L.O.G.S.) | — |
 
 ## Commit History
