@@ -6,6 +6,7 @@
   "strongColor": "#0969DA",
   "weakColor": "#59636E",
   "radarColor": "#0969DA",
+  "todayColor": "#F0B72F",
   "growingAnimation": true,
   "contribColors": [
     "#D8DEE4",
@@ -21,6 +22,7 @@
     "strongColor": "#4493F8",
     "weakColor": "#9198A1",
     "radarColor": "#4493F8",
+    "todayColor": "#F2CC60",
     "contribColors": [
       "#2A313C",
       "#0C2D6B",

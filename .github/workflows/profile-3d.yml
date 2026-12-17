@@ -1,8 +1,8 @@
 name: GitHub-Profile-3D-Contrib
 
 on:
-  schedule: # 02:00 ET == 06:00 UTC
-    - cron: "0 6 * * *"
+  schedule: # every 3 hours, so today's glowing bar keeps up with new commits
+    - cron: "0 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
+          TZ_NAME: America/New_York
 
       - name: Build languages chart
         run: python3 .github/scripts/languages.py

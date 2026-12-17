@@ -24,6 +24,7 @@ import json
 import math
 import os
 import urllib.request
+from zoneinfo import ZoneInfo
 
 OUT = "profile-3d-contrib/profile-3d.svg"
 SETTINGS = ".github/profile-3d-settings.json"
@@ -141,6 +142,9 @@ def palette_css(s):
         f".icon {{ fill: none; stroke: {s['foregroundColor']}; }}",
         f".radar-year {{ fill: {s['radarColor']}; fill-opacity: 0.45; stroke: {s['radarColor']}; stroke-width: 3px; }}",
         f".radar-month {{ fill: none; stroke: {s['foregroundColor']}; stroke-width: 2.5px; stroke-dasharray: 7 5; }}",
+        f".today-halo {{ fill: none; stroke: {s['todayColor']}; stroke-width: 6px; }}",
+        f".today-edge {{ fill: none; stroke: {s['todayColor']}; stroke-width: 2px; }}",
+        f"#today-glow feFlood {{ flood-color: {s['todayColor']}; }}",
     ]
     for i, c in enumerate(s["contribColors"]):
         # Same shading as github-profile-3d-contrib: lit top, darker sides.
@@ -154,19 +158,30 @@ def pts(poly):
     return " ".join(f"{x:.1f},{y:.1f}" for x, y in poly)
 
 
-def bar(x, y, dx, count, level):
+def bar(x, y, dx, count, level, is_today=False):
     """One day: a bar whose footprint's top corner is (x, y)."""
     h = math.log10(count / 20 + 1) * 144 + 3  # github-profile-3d-contrib's height curve
     a, b = dx * SHRINK, dx * TAN * SHRINK
     top = [(x, y - h), (x + a, y + b - h), (x, y + 2 * b - h), (x - a, y + b - h)]
     left = [(x - a, y + b - h), (x, y + 2 * b - h), (x, y + 2 * b), (x - a, y + b)]
     right = [(x, y + 2 * b - h), (x + a, y + b - h), (x + a, y + b), (x, y + 2 * b)]
-    return (f'<polygon class="t{level}" points="{pts(top)}"/>'
-            f'<polygon class="l{level}" points="{pts(left)}"/>'
-            f'<polygon class="r{level}" points="{pts(right)}"/>')
+    faces = (f'<polygon class="t{level}" points="{pts(top)}"/>'
+             f'<polygon class="l{level}" points="{pts(left)}"/>'
+             f'<polygon class="r{level}" points="{pts(right)}"/>')
+    if not is_today:
+        return faces
+    # Today: the bar glows, with a pulsing outline traced around its silhouette.
+    outline = [(x, y - h), (x + a, y + b - h), (x + a, y + b), (x, y + 2 * b),
+               (x - a, y + b), (x - a, y + b - h)]
+    plural = "" if count == 1 else "s"
+    return (f'<g class="today"><title>Today: {count} contribution{plural}</title>'
+            f'<polygon class="today-halo" filter="url(#today-glow)" stroke-linejoin="round" '
+            f'points="{pts(outline)}"/>'
+            f'<g filter="url(#today-glow)">{faces}</g>'
+            f'<polygon class="today-edge" stroke-linejoin="round" points="{pts(outline)}"/></g>')
 
 
-def calendar_svg(days, dx, origin, weeks_as_rows=False):
+def calendar_svg(days, dx, origin, today, weeks_as_rows=False):
     """Isometric calendar, week w and weekday r (Sunday = 0).
 
     Default (year): weeks run top-left to bottom-right, at origin + (w - r, w + r) cells.
@@ -183,7 +198,7 @@ def calendar_svg(days, dx, origin, weeks_as_rows=False):
         w = (d - sunday0).days // 7
         along, across = (r, w) if weeks_as_rows else (w, r)
         out.append(bar(origin[0] + (along - across) * dx, origin[1] + (along + across) * dy,
-                       dx, count, level))
+                       dx, count, level, is_today=(d == today)))
     return "".join(out)
 
 
@@ -268,7 +283,16 @@ def render(data, settings, today):
     dark = dict(settings, **settings.get("darkMode", {}))
     css = "\n".join(['* { font-family: "Ubuntu", "Helvetica", "Arial", sans-serif; }',
                      palette_css(settings),
-                     "@media (prefers-color-scheme: dark) {", palette_css(dark), "}"])
+                     "@media (prefers-color-scheme: dark) {", palette_css(dark), "}",
+                     ".today-halo { animation: today-pulse 2s ease-in-out infinite; }",
+                     "@keyframes today-pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }",
+                     "@media (prefers-reduced-motion: reduce) { .today-halo { animation: none; opacity: 0.7; } }"])
+    glow = ('<defs><filter id="today-glow" x="-100%" y="-100%" width="300%" height="300%">'
+            '<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>'
+            '<feFlood flood-color="#F0B72F"/>'
+            '<feComposite in2="blur" operator="in" result="halo"/>'
+            '<feMerge><feMergeNode in="halo"/><feMergeNode in="halo"/>'
+            '<feMergeNode in="SourceGraphic"/></feMerge></filter></defs>')
     title = (f"3D graphs of my GitHub contributions: this year ({y_total}) and "
              f"this month ({m_total}), plus a radar chart of commits, issues, PRs, reviews and repos")
     return "\n".join([
@@ -276,12 +300,13 @@ def render(data, settings, today):
         f'role="img" aria-labelledby="title">',
         f'<title id="title">{title}</title>',
         f"<style>\n{css}\n</style>",
+        glow,
         f'<rect class="bg" width="{W}" height="{H}"/>',
         title_svg(YEAR_TITLE, "This year", f"Jan 1 – Dec 31, {today.year}", "start"),
         title_svg(MONTH_TITLE, "This month",
                   f"{m_first:%b} {m_first.day} – {m_last:%b} {m_last.day}, {today.year}", "start"),
-        calendar_svg(calendar_days(data["month"]), MONTH_DX, MONTH_ORIGIN, weeks_as_rows=True),
-        calendar_svg(year_days, YEAR_DX, year_origin),
+        calendar_svg(calendar_days(data["month"]), MONTH_DX, MONTH_ORIGIN, today, weeks_as_rows=True),
+        calendar_svg(year_days, YEAR_DX, year_origin, today),
         radar_svg(data["month"], data["year"]),
         footer_svg(m_total, y_total, data["stars"], data["forks"]),
         "</svg>",
@@ -292,12 +317,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--from-json", help="render saved data instead of fetching")
     ap.add_argument("--save-json", help="also save the fetched data here")
-    ap.add_argument("--today", help="pretend today is YYYY-MM-DD (UTC)")
+    ap.add_argument("--today", help="pretend today is YYYY-MM-DD")
     ap.add_argument("--out", default=OUT)
     args = ap.parse_args()
 
+    # "Today" is the day in your own time zone (TZ_NAME, default Eastern),
+    # so the glowing bar matches your calendar rather than UTC's.
+    tz = ZoneInfo(os.environ.get("TZ_NAME", "America/New_York"))
     today = (dt.date.fromisoformat(args.today) if args.today
-             else dt.datetime.now(dt.timezone.utc).date())
+             else dt.datetime.now(tz).date())
     if args.from_json:
         data = json.load(open(args.from_json))
     else:
