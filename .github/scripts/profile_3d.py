@@ -95,12 +95,21 @@ def month_range(today):
     return first, nxt - dt.timedelta(days=1)
 
 
-def fetch(user, token, today):
+def stamp(day, end, tz):
+    """Local midnight (or 23:59:59) with its UTC offset. GitHub groups the
+    calendar's days by the offset given here, so passing the local offset
+    keeps evening commits on the right day instead of the next UTC day."""
+    t = dt.time(23, 59, 59) if end else dt.time(0, 0, 0)
+    return dt.datetime.combine(day, t, tzinfo=tz).isoformat()
+
+
+def fetch(user, token, today, tz):
     m_first, m_last = month_range(today)
     data = graphql(QUERY, {
         "login": user,
-        "yf": f"{today.year}-01-01T00:00:00Z", "yt": f"{today.year}-12-31T23:59:59Z",
-        "mf": f"{m_first}T00:00:00Z", "mt": f"{m_last}T23:59:59Z",
+        "yf": stamp(dt.date(today.year, 1, 1), False, tz),
+        "yt": stamp(dt.date(today.year, 12, 31), True, tz),
+        "mf": stamp(m_first, False, tz), "mt": stamp(m_last, True, tz),
     }, token)
     stars = forks = 0
     after = None
@@ -329,7 +338,7 @@ def main():
     if args.from_json:
         data = json.load(open(args.from_json))
     else:
-        data = fetch(os.environ["USERNAME"], os.environ["GITHUB_TOKEN"], today)
+        data = fetch(os.environ["USERNAME"], os.environ["GITHUB_TOKEN"], today, tz)
         if args.save_json:
             json.dump(data, open(args.save_json, "w"))
     settings = json.load(open(SETTINGS))
