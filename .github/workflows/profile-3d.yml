@@ -1,8 +1,8 @@
 name: GitHub-Profile-3D-Contrib
 
 on:
-  schedule: # every 3 hours, so today's glowing bar keeps up with new commits
-    - cron: "0 */3 * * *"
+  schedule: # hourly at :17 — off the hour, where GitHub skips fewer scheduled runs
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
