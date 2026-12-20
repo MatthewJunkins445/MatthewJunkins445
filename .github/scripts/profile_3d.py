@@ -6,9 +6,9 @@ One still SVG, profile-3d-contrib/profile-3d.svg:
   - the radar chart (commits, issues, PRs, reviews, repos) sits top-right,
     with this month and this year overlaid
 
-Both calendars run top-left to bottom-right: the year lays its weeks along
-that line like github-profile-3d-contrib drew it, and the month lays out each
-week as a row of days along it (Sunday at the top-left end). Ranges are
+Both calendars use the same layout, like github-profile-3d-contrib drew the
+year: weeks run top-left to bottom-right, so the newest days are at the right
+end, and each week's days run from Sunday (back) to Saturday (front). Ranges are
 worked out on every run, so the month starts over on the 1st and the year on
 January 1.
 
@@ -37,7 +37,8 @@ SHRINK = 0.9  # gap between bars
 YEAR_DX = W / 64
 # Month: bigger cells, in the bottom-left corner below the year.
 MONTH_DX = 38
-MONTH_ORIGIN = (260, 545)  # top corner of the first week's Sunday
+MONTH_CENTER_X = 298  # the month is centred left-right on this
+MONTH_TOP_Y = 545  # top corner of the first week's Sunday
 MONTH_TITLE = (30, 790)  # under the month's lower-left edge
 YEAR_TITLE = (40, 50)
 # Radar: top-right corner, above the year. Filled shape = this year,
@@ -181,23 +182,22 @@ def bar(x, y, dx, count, level, is_today=False):
             f'<polygon class="today-edge" stroke-linejoin="round" points="{pts(outline)}"/></g>')
 
 
-def calendar_svg(days, dx, origin, today, weeks_as_rows=False):
-    """Isometric calendar, week w and weekday r (Sunday = 0).
-
-    Default (year): weeks run top-left to bottom-right, at origin + (w - r, w + r) cells.
-    weeks_as_rows (month): each week is a row of days running top-left to
-    bottom-right, at origin + (r - w, r + w) cells, so the month's long side
-    points the same way as the year's.
-    """
+def cells(days):
+    """(date, count, level, week w, weekday r) with Sunday = 0 and w counted from the first day's week."""
     first = days[0][0]
     sunday0 = first - dt.timedelta(days=(first.weekday() + 1) % 7)
+    return [(d, count, level, (d - sunday0).days // 7, (d.weekday() + 1) % 7) for d, count, level in days]
+
+
+def calendar_svg(days, dx, origin, today):
+    """Isometric calendar, week w and weekday r, at origin + (w - r, w + r) cells.
+
+    Weeks run top-left to bottom-right, so the newest days are on the right.
+    """
     dy = dx * TAN
     out = []
-    for d, count, level in days:  # date order is back-to-front in both layouts
-        r = (d.weekday() + 1) % 7
-        w = (d - sunday0).days // 7
-        along, across = (r, w) if weeks_as_rows else (w, r)
-        out.append(bar(origin[0] + (along - across) * dx, origin[1] + (along + across) * dy,
+    for d, count, level, w, r in cells(days):  # date order is back-to-front
+        out.append(bar(origin[0] + (w - r) * dx, origin[1] + (w + r) * dy,
                        dx, count, level, is_today=(d == today)))
     return "".join(out)
 
@@ -279,6 +279,9 @@ def render(data, settings, today):
     weeks = (len(year_days) + (first.weekday() + 1) % 7 + 6) // 7
     year_origin = (YEAR_DX * 7, H - (weeks + 7) * YEAR_DX * TAN)
     m_total, y_total = total(data["month"]), total(data["year"])
+    month_days = calendar_days(data["month"])
+    across = [w - r for _, _, _, w, r in cells(month_days)]
+    month_origin = (MONTH_CENTER_X - (min(across) + max(across)) / 2 * MONTH_DX, MONTH_TOP_Y)
 
     dark = dict(settings, **settings.get("darkMode", {}))
     css = "\n".join(['* { font-family: "Ubuntu", "Helvetica", "Arial", sans-serif; }',
@@ -305,7 +308,7 @@ def render(data, settings, today):
         title_svg(YEAR_TITLE, "This year", f"Jan 1 – Dec 31, {today.year}", "start"),
         title_svg(MONTH_TITLE, "This month",
                   f"{m_first:%b} {m_first.day} – {m_last:%b} {m_last.day}, {today.year}", "start"),
-        calendar_svg(calendar_days(data["month"]), MONTH_DX, MONTH_ORIGIN, today, weeks_as_rows=True),
+        calendar_svg(month_days, MONTH_DX, month_origin, today),
         calendar_svg(year_days, YEAR_DX, year_origin, today),
         radar_svg(data["month"], data["year"]),
         footer_svg(m_total, y_total, data["stars"], data["forks"]),
