@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="793" height="100" viewBox="0 0 793 100" role="img" aria-labelledby="t">
-<title id="t">Languages in my public repos by amount of code: TypeScript 46.7%, Python 36.8%, JavaScript 8.3%, CSS 6.4%, Rust 0.5%, Bicep 0.3%, PowerShell 0.3%, Shell 0.3%, Batchfile 0.3%, HTML 0.1%</title>
+<title id="t">Languages in my public repos by amount of code: TypeScript 46.1%, Python 37.7%, JavaScript 8.2%, CSS 6.4%, Rust 0.5%, Bicep 0.3%, PowerShell 0.3%, Shell 0.3%, Batchfile 0.3%, HTML 0.1%</title>
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;}
 .lg{font-size:14px;fill:#59636E;}
@@ -52,7 +52,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helveti
 <rect x="333.1" y="16" width="13" height="13" fill="#3178c6"/>
 <rect x="348.9" y="0" width="13" height="13" fill="#3178c6"/>
 <rect x="348.9" y="16" width="13" height="13" fill="#3178c6"/>
-<rect x="364.8" y="0" width="13" height="13" fill="#3178c6"/>
+<rect x="364.8" y="0" width="13" height="13" fill="#3572A5"/>
 <rect x="364.8" y="16" width="13" height="13" fill="#3572A5"/>
 <rect x="380.6" y="0" width="13" height="13" fill="#3572A5"/>
 <rect x="380.6" y="16" width="13" height="13" fill="#3572A5"/>
@@ -107,11 +107,11 @@ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helveti
 <rect x="777.1" y="0" width="13" height="13" fill="#663399"/>
 <rect x="777.1" y="16" width="13" height="13" fill="#dea584"/>
 <rect x="0.0" y="52" width="10" height="10" fill="#3178c6"/>
-<text class="lg" x="16.0" y="62"><tspan class="nm">TypeScript</tspan> 46.7%</text>
+<text class="lg" x="16.0" y="62"><tspan class="nm">TypeScript</tspan> 46.1%</text>
 <rect x="159.6" y="52" width="10" height="10" fill="#3572A5"/>
-<text class="lg" x="175.6" y="62"><tspan class="nm">Python</tspan> 36.8%</text>
+<text class="lg" x="175.6" y="62"><tspan class="nm">Python</tspan> 37.7%</text>
 <rect x="288.8" y="52" width="10" height="10" fill="#f1e05a"/>
-<text class="lg" x="304.8" y="62"><tspan class="nm">JavaScript</tspan> 8.3%</text>
+<text class="lg" x="304.8" y="62"><tspan class="nm">JavaScript</tspan> 8.2%</text>
 <rect x="440.8" y="52" width="10" height="10" fill="#663399"/>
 <text class="lg" x="456.8" y="62"><tspan class="nm">CSS</tspan> 6.4%</text>
 <rect x="539.6" y="52" width="10" height="10" fill="#dea584"/>
