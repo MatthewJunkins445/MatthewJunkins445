@@ -65,15 +65,6 @@ query($login: String!, $yf: DateTime!, $yt: DateTime!, $mf: DateTime!, $mt: Date
     month: contributionsCollection(from: $mf, to: $mt) { %s %s }
   }
 }""" % (STATS, CALENDAR, STATS, CALENDAR)
-REPOS = """
-query($login: String!, $after: String) {
-  user(login: $login) {
-    repositories(first: 100, after: $after, ownerAffiliations: OWNER) {
-      pageInfo { hasNextPage endCursor } nodes { stargazerCount forkCount }
-    }
-  }
-}"""
-
 
 # ---------------------------------------------------------------- data
 
@@ -98,22 +89,11 @@ def month_range(today):
 
 def fetch(user, token, today):
     m_first, m_last = month_range(today)
-    data = graphql(QUERY, {
+    return graphql(QUERY, {
         "login": user,
         "yf": f"{today.year}-01-01T00:00:00Z", "yt": f"{today.year}-12-31T23:59:59Z",
         "mf": f"{m_first}T00:00:00Z", "mt": f"{m_last}T23:59:59Z",
     }, token)
-    stars = forks = 0
-    after = None
-    while True:
-        repos = graphql(REPOS, {"login": user, "after": after}, token)["repositories"]
-        stars += sum(n["stargazerCount"] for n in repos["nodes"])
-        forks += sum(n["forkCount"] for n in repos["nodes"])
-        if not repos["pageInfo"]["hasNextPage"]:
-            break
-        after = repos["pageInfo"]["endCursor"]
-    data.update(stars=stars, forks=forks)
-    return data
 
 
 def calendar_days(collection):
@@ -137,10 +117,8 @@ def palette_css(s):
     out = [
         f".fg {{ fill: {s['foregroundColor']}; }}",
         f".bg {{ fill: {s['backgroundColor']}; }}",
-        f".strong {{ fill: {s['strongColor']}; }}",
         f".weak {{ fill: {s['weakColor']}; }}",
         f".ring {{ fill: none; stroke: {s['weakColor']}; }}",
-        f".icon {{ fill: none; stroke: {s['foregroundColor']}; }}",
         f".radar-year {{ fill: {s['radarColor']}; fill-opacity: 0.45; stroke: {s['radarColor']}; stroke-width: 3px; }}",
         f".radar-month {{ fill: none; stroke: {s['foregroundColor']}; stroke-width: 2.5px; stroke-dasharray: 7 5; }}",
         f".today-halo {{ fill: none; stroke: {s['todayColor']}; stroke-width: 6px; }}",
@@ -233,9 +211,6 @@ def radar_svg(month, year):
         x, y = radar_point(i, 1)
         out.append(f'<line class="ring" stroke-dasharray="4 4" x1="{RADAR_C[0]}" '
                    f'y1="{RADAR_C[1]}" x2="{x:.1f}" y2="{y:.1f}"/>')
-    for ring, label in enumerate(["1", "10", "100", "1K", "10K"], 1):
-        x, y = radar_point(0, ring / 5)
-        out.append(f'<text class="strong" x="{x + 3:.1f}" y="{y + 4:.1f}" font-size="11">{label}</text>')
     for i, (label, _) in enumerate(RADAR_AXES):
         x, y = radar_point(i, 1.13)
         anchor = "middle" if i == 0 else ("start" if i in (1, 2) else "end")
@@ -244,32 +219,6 @@ def radar_svg(month, year):
         out.append(f'<text class="fg" x="{x:.1f}" y="{y:.1f}" font-size="16" text-anchor="{anchor}">{label}</text>')
     out.append(f'<polygon class="radar-year" stroke-linejoin="round" points="{shape(year)}"/>')
     out.append(f'<polygon class="radar-month" stroke-linejoin="round" points="{shape(month)}"/>')
-    return "".join(out)
-
-
-def footer_svg(month_total, year_total, stars, forks):
-    y = H - 20
-    x0 = 465  # right of the month, left of where the year's last weeks reach the bottom
-    out = [f'<text x="{x0}" y="{y}" text-anchor="end" class="strong" font-size="32" '
-           f'font-weight="bold">{month_total}</text>'
-           f'<text x="{x0 + 10}" y="{y}" class="fg" font-size="20">this month</text>',
-           f'<text x="{x0 + 230}" y="{y}" text-anchor="end" class="strong" font-size="32" '
-           f'font-weight="bold">{year_total}</text>'
-           f'<text x="{x0 + 240}" y="{y}" class="fg" font-size="20">this year</text>']
-    sx, fx = x0 + 400, x0 + 500
-    star = []
-    for k in range(10):
-        rr = 12 if k % 2 == 0 else 5.4
-        ang = math.radians(-90 + 36 * k)
-        star.append((sx - 22 + rr * math.cos(ang), y - 10 + rr * math.sin(ang)))
-    cx, cy = fx - 22, y - 10
-    out.append(f'<polygon class="fg" points="{pts(star)}"/>'
-               f'<text x="{sx}" y="{y}" class="fg" font-size="28" font-weight="bold">{stars}</text>'
-               f'<g class="icon" stroke-width="2.4">'
-               f'<circle cx="{cx - 6}" cy="{cy - 9}" r="3"/><circle cx="{cx + 6}" cy="{cy - 9}" r="3"/>'
-               f'<circle cx="{cx}" cy="{cy + 9}" r="3"/>'
-               f'<path d="M{cx - 6} {cy - 6} v3 q0 3 3 3 h6 q3 0 3 -3 v-3 M{cx} {cy} v6"/></g>'
-               f'<text x="{fx}" y="{y}" class="fg" font-size="28" font-weight="bold">{forks}</text>')
     return "".join(out)
 
 
@@ -314,7 +263,6 @@ def render(data, settings, today):
         calendar_svg(month_days, MONTH_DX, month_origin, today),
         calendar_svg(year_days, YEAR_DX, year_origin, today),
         radar_svg(data["month"], data["year"]),
-        footer_svg(m_total, y_total, data["stars"], data["forks"]),
         "</svg>",
     ])
 
