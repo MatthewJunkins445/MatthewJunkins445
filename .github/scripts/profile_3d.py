@@ -8,9 +8,9 @@ One still SVG, profile-3d-contrib/profile-3d.svg:
 
 Both calendars use the same layout, like github-profile-3d-contrib drew the
 year: weeks run top-left to bottom-right, so the newest days are at the right
-end, and each week's days run from Sunday (back) to Saturday (front). Ranges are
-worked out on every run, so the month starts over on the 1st and the year on
-January 1.
+end, and each week's days run left to right, from Sunday (front) to Saturday
+(back). Ranges are worked out on every run, so the month starts over on the 1st
+and the year on January 1.
 
 Run by the daily profile workflow:
     GITHUB_TOKEN=... USERNAME=... python3 .github/scripts/profile_3d.py
@@ -38,7 +38,7 @@ YEAR_DX = W / 64
 # Month: bigger cells, in the bottom-left corner below the year.
 MONTH_DX = 38
 MONTH_CENTER_X = 298  # the month is centred left-right on this
-MONTH_TOP_Y = 545  # top corner of the first week's Sunday
+MONTH_TOP_Y = 545  # top corner of the first week's Saturday
 MONTH_TITLE = (30, 790)  # under the month's lower-left edge
 YEAR_TITLE = (40, 50)
 # Radar: top-right corner, above the year. Filled shape = this year,
@@ -183,20 +183,23 @@ def bar(x, y, dx, count, level, is_today=False):
 
 
 def cells(days):
-    """(date, count, level, week w, weekday r) with Sunday = 0 and w counted from the first day's week."""
+    """(date, count, level, week w, row r), w counted from the first day's week.
+
+    Rows go back to front, Saturday = 0 to Sunday = 6, so days read left to right.
+    """
     first = days[0][0]
     sunday0 = first - dt.timedelta(days=(first.weekday() + 1) % 7)
-    return [(d, count, level, (d - sunday0).days // 7, (d.weekday() + 1) % 7) for d, count, level in days]
+    return [(d, count, level, (d - sunday0).days // 7, (5 - d.weekday()) % 7) for d, count, level in days]
 
 
 def calendar_svg(days, dx, origin, today):
-    """Isometric calendar, week w and weekday r, at origin + (w - r, w + r) cells.
+    """Isometric calendar, week w and row r, at origin + (w - r, w + r) cells.
 
     Weeks run top-left to bottom-right, so the newest days are on the right.
     """
     dy = dx * TAN
     out = []
-    for d, count, level, w, r in cells(days):  # date order is back-to-front
+    for d, count, level, w, r in sorted(cells(days), key=lambda c: c[3:]):  # back to front
         out.append(bar(origin[0] + (w - r) * dx, origin[1] + (w + r) * dy,
                        dx, count, level, is_today=(d == today)))
     return "".join(out)
